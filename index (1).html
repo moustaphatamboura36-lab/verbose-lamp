@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions Digitales Pro — Vos ressources prêtes à l'emploi</title>
+    
+    <!-- Préconnexion aux serveurs de polices pour accélérer le chargement (Performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. SYSTÈME DE CONCEPTION (Design Tokens) & RESET CSS MODERNE
+           ========================================================================== */
+        :root {
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f8fafc;
+            --color-text-main: #0f172a;
+            --color-text-muted: #475569;
+            --color-primary: #6366f1; 
+            --color-primary-focus: rgba(99, 102, 241, 0.15);
+            --color-accent: #f97316;  
+            --color-accent-hover: #ea580c;
+            --color-accent-focus: rgba(249, 115, 22, 0.4);
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            --max-width: 1200px;
+            --transition-smooth: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset moderne pour éliminer les comportements par défaut instables */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- CLASSE TECHNIQUE D'ACCESSIBILITÉ (SR-ONLY) --- */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* --- CONTENEURS & COMPOSANTS COMMUNS --- */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background-color var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 3px solid var(--color-accent-focus);
+            outline-offset: 2px;
+        }
+
+        .btn-secondary {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background-color: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:focus-visible {
+            outline: 3px solid var(--color-primary-focus);
+            outline-offset: 2px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ==========================================================================
+           2. BARRE DE NAVIGATION ÉPURÉE
+           ========================================================================== */
+        header {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid #f1f5f9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           3. SECTION HÉROS OPTIMISÉE (CONVERSION)
+           ========================================================================== */
+        .hero {
+            background-color: var(--color-bg-secondary);
+            padding: 100px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 4vw, 2.75rem); /* Taille de texte fluide et responsive */
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin-bottom: 32px;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .mockup-box {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            width: 100%;
+            aspect-ratio: 16 / 10; /* Empêche les sauts de mise en page (CLS) */
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding: 24px;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           4. SECTION CARACTÉRISTIQUES (ACCESSIBLE)
+           ========================================================================== */
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 800;
+            margin-bottom: 48px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background-color: var(--color-bg-primary);
+            border: 1px solid #e2e8f0;
+            padding: 32px;
+            border-radius: 12px;
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. SECTION TÉMOIGNAGES CLIENTS
+           ========================================================================== */
+        .testimonials {
+            background-color: var(--color-bg-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background-color: var(--color-bg-primary);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .rating {
+            color: #d97706; /* Amélioration du contraste de l'or pour l'accessibilité */
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-location {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           6. SECTION APPEL À L'ACTION (CTA BANNER)
+           ========================================================================== */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 100px 0;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ==========================================================================
+           7. MEDIA QUERIES (ADAPTABILITÉ TOUS APPAREILS)
+           ========================================================================== */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-visual {
+                order: -1; /* Place l'image au-dessus du texte sur mobile pour un meilleur impact */
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .btn {
+                width: 100%; /* Boutons pleine largeur pour un clic plus facile sur smartphone */
+            }
+        }
+
+        /* Respect des préférences de réduction de mouvements de l'utilisateur (Accessibilité) */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-delay: -1ms !important;
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                background-attachment: initial !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0s !important;
+                transition-delay: 0s !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Structure en balises sémantiques claires pour l'accessibilité et le SEO -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="DigiPro Accueil">Digi<span>Pro</span></a>
+            <a href="#cta" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9rem;">WhatsApp Support</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Héros -->
+        <section class="hero" aria-label="Introduction et proposition de valeur">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>Propulsez votre activité avec nos ressources de qualité</h1>
+                    <p>Gagnez des dizaines d'heures de travail grâce à nos templates, guides et outils digitaux premium conçus par des professionnels et prêts à être téléchargés.</p>
+                    <a href="#cta" class="btn btn-primary">Accéder au catalogue</a>
+                </div>
+                <div class="hero-visual">
+                    <div class="mockup-box">
+                        <span>Aperçu de vos Produits Digitaux</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Bénéfices -->
+        <section aria-labelledby="features-heading">
+            <div class="container">
+                <h2 id="features-heading" class="section-title">Pourquoi nous faire confiance ?</h2>
+                <div class="features-grid">
+                    <!-- Carte Bénéfice 1 -->
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">⚡</span>
+                        <h3>Téléchargement Instantané</h3>
+                        <p>Accédez immédiatement à vos fichiers dans votre boîte mail juste après la validation de votre achat.</p>
+                    </article>
+                    <!-- Carte Bénéfice 2 -->
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">💼</span>
+                        <h3>Qualité Professionnelle</h3>
+                        <p>Tous nos fichiers sont créés par des experts et minutieusement testés pour vous offrir un rendu haut de gamme.</p>
+                    </article>
+                    <!-- Carte Bénéfice 3 -->
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">🔐</span>
+                        <h3>Paiement 100% Sécurisé</h3>
+                        <p>Payez en toute sécurité par Mobile Money (Orange, Moov, Wave) ou PayPal. Aucun frais caché.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Témoignages -->
+        <section class="testimonials" aria-labelledby="testimonials-heading">
+            <div class="container">
+                <h2 id="testimonials-heading" class="section-title">Ce qu'en disent nos clients</h2>
+                <div class="testimonials-grid">
+                    <!-- Témoignage 1 -->
+                    <article class="testimonial-card">
+                        <div class="rating" aria-label="Note de 5 étoiles sur 5">★★★★★</div>
+                        <p class="testimonial-text">"Le template de gestion financière a changé ma vie d'entrepreneur. Reçu par mail 10 secondes après mon paiement par Mobile Money !"</p>
+                        <footer>
+                            <div class="testimonial-author">Amadou</div>
+                            <div class="testimonial-location">Ouagadougou, BF</div>
+                        </footer>
+                    </article>
+                    <!-- Témoignage 2 -->
+                    <article class="testimonial-card">
+                        <div class="rating" aria-label="Note de 5 étoiles sur 5">★★★★★</div>
+                        <p class="testimonial-text">"Étant débutante, j'avais peur de ne pas savoir comment l'utiliser. Le service client m'a répondu sur WhatsApp en quelques minutes. Top !"</p>
+                        <footer>
+                            <div class="testimonial-author">Fatoumata</div>
+                            <div class="testimonial-location">Bobo-Dioulasso, BF</div>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Appel à l'Action Final -->
+        <section class="cta-section" id="cta" aria-labelledby="cta-heading">
+            <div class="container cta-content">
+                <h2 id="cta-heading">Prêt à accélérer vos projets ?</h2>
+                <p>Rejoignez des dizaines de professionnels qui gagnent en productivité chaque jour avec nos solutions prêtes à l'emploi.</p>
+                <a href="#" class="btn btn-primary">Découvrir le catalogue de produits</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
